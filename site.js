@@ -131,11 +131,12 @@
   const q = $('#q');
   if (q) {
     const liso = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    const cards = $$('.prod').map(c => [c, liso(c.textContent + ' ' + c.closest('.grupo').querySelector('h2').textContent)]);
+    const cards = $$('.prod').map(c => [c, liso([$('h3', c), $('.mod', c), $('h2', c.closest('.grupo'))].map(x => x ? x.textContent : '').join(' ')), liso(c.textContent)]);
     const vazio = $('.vazio');
     const busca = () => {
       const t = liso(q.value).split(/\s+/).filter(Boolean); let n = 0;
-      cards.forEach(([c, s]) => { const ok = t.every(x => s.includes(x)); c.hidden = !ok; c.style.display = ok ? '' : 'none'; n += ok; });
+      const noNome = cards.some(([, s]) => t.every(x => s.includes(x)));   // só olha a descrição se o nome não achar nada
+      cards.forEach(([c, s, d]) => { const ok = t.every(x => (noNome ? s : d).includes(x)); c.hidden = !ok; c.style.display = ok ? '' : 'none'; n += ok; });
       $$('.grupo').forEach(g => { g.hidden = !$$('.prod', g).some(c => !c.hidden); });
       vazio.hidden = n > 0; $('#termo').textContent = q.value.trim(); $('#pede').dataset.t = q.value.trim();
       $('#total').textContent = q.value.trim() ? `${n} ${n === 1 ? 'produto encontrado' : 'produtos encontrados'}` : '';

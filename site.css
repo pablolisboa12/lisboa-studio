@@ -352,3 +352,5 @@ h2+.lead{margin-top:18px}
 @media (max-width:820px){.blocos{grid-template-columns:1fr}}
 @media (max-width:820px){.passo{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:380px){.pagas li{padding:14px 12px}.pagas b{font-size:1.3rem}.abre-lista{font-size:.9375rem}}
+@media (max-width:820px){.cat{min-height:310px}.cat .obj img{max-height:142px}.cat:last-child{min-height:230px}}
+.conta label{align-content:end}
