@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const FONE = '5591984130800';
+  const FONE = '5591985569291';
 
   /* ---------- menu do celular ---------- */
   const menu = $('#menu'), abreMenu = $('.abre-menu');
